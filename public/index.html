@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soundverse AI — Enterprise Developer Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #07060c;
+      --card-bg: rgba(18, 18, 24, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #7c5cff;
+      --primary-hover: #6a48f5;
+      --accent: #ff7a2d;
+      --accent-hover: #f9631f;
+      --text: #f6f6f7;
+      --text-muted: #94949e;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gradient-brand: linear-gradient(135deg, #7c5cff 0%, #ff7a2d 100%);
+      --gradient-hero-title: linear-gradient(135deg, #ff8a3d 0%, #d946ef 50%, #818cf8 100%);
+      --gradient-cta: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #050408;
+      background-image:
+        radial-gradient(ellipse 55% 45% at 0% 25%, rgba(124, 58, 237, 0.35) 0%, rgba(79, 70, 229, 0.18) 40%, transparent 75%),
+        radial-gradient(ellipse 50% 45% at 100% 20%, rgba(13, 148, 136, 0.28) 0%, rgba(6, 182, 212, 0.14) 40%, transparent 75%),
+        radial-gradient(ellipse 60% 40% at 50% 85%, rgba(249, 115, 22, 0.16) 0%, transparent 65%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: rgba(8, 7, 13, 0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.4rem 1.1rem 0.4rem 0.85rem;
+      border-radius: 9999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-family: 'Poppins', 'Manrope', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .logo-sunburst {
+      width: 28px;
+      height: 28px;
+      display: inline-block;
+      background: none;
+      border-radius: 0;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    .logo-sunburst svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .badge {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      background: rgba(124, 92, 255, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    /* HERO SHOWCASE SECTION */
+    .hero-banner {
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-agentic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      background: var(--gradient-hero-title);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      color: #94a3b8;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      line-height: 1.6;
+      max-width: 580px;
+      margin: 1rem auto 1.5rem auto;
+      font-weight: 400;
+    }
+
+    /* PILL BADGES ROW */
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .trust-pill {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      backdrop-filter: blur(8px);
+    }
+
+    main {
+      flex: 1;
+      padding: 1.5rem 2rem 3rem 2rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(13, 12, 19, 0.65);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 1.85rem;
+      box-shadow:
+        0 20px 50px -10px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 25px 60px -10px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .card h2 {
+      font-family: 'Bricolage Grotesque', 'Manrope', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .btn {
+      background: #ffffff;
+      color: #050408;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      padding: 0.65rem 1.45rem;
+      font-family: 'Manrope', -apple-system, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow:
+        0 4px 18px -2px rgba(255, 255, 255, 0.35),
+        0 0 25px -4px rgba(217, 70, 239, 0.45);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      color: #000000;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 6px 26px -2px rgba(255, 255, 255, 0.55),
+        0 0 35px -2px rgba(217, 70, 239, 0.65);
+    }
+
+    .btn-soundverse-white {
+      background: #ffffff;
+      color: #050408;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow:
+        0 4px 18px -2px rgba(255, 255, 255, 0.35),
+        0 0 25px -4px rgba(217, 70, 239, 0.45);
+    }
+
+    .btn-cta {
+      background: #ffffff;
+      color: #050408;
+      box-shadow:
+        0 6px 24px -2px rgba(255, 255, 255, 0.45),
+        0 0 35px -2px rgba(249, 115, 22, 0.5),
+        0 0 45px -4px rgba(217, 70, 239, 0.5);
+      font-weight: 800;
+    }
+
+    .btn-cta:hover {
+      background: #ffffff;
+      color: #000000;
+      box-shadow:
+        0 8px 32px -2px rgba(255, 255, 255, 0.65),
+        0 0 45px -2px rgba(249, 115, 22, 0.7),
+        0 0 55px -4px rgba(217, 70, 239, 0.7);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      border-radius: 9999px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+      border-radius: 9999px;
+    }
+
+    .btn-danger:hover {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45);
+      transform: translateY(-2px);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(10, 10, 14, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f6f6f7;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    
+    select option {
+      background-color: #161420 !important;
+      color: #f3f4f6 !important;
+      padding: 8px 12px;
+    }
+
+    select {
+      color-scheme: dark;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #7c5cff;
+      background: rgba(14, 14, 20, 0.95);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .secret-box {
+      background: rgba(255, 122, 45, 0.05);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin: 1rem 0;
+      word-break: break-all;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #fed7aa;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.7rem;
+      text-align: left;
+      font-size: 0.84rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-brand);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    .tag-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .tag-test {
+      background: rgba(124, 92, 255, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 92, 255, 0.3);
+    }
+
+    .tag-revoked {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .status-succeeded {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .status-queued {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .status-running {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .status-failed {
+      color: var(--danger);
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo-container">
+        <span class="logo-sunburst"></span>
+        <span class="logo">soundverse</span>
+      </div>
+      <span class="badge">Enterprise API</span>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <a href="/docs" target="_blank" class="nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Swagger Docs
+        </a>
+        <a href="/quickstart" target="_blank" class="nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Quickstart
+        </a>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div id="unauthHeaderActions" style="display: flex; gap: 0.6rem; align-items: center;">
+        <button type="button" class="btn btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.85rem;"
+          onclick="scrollToAuth('login')">
+          Sign in
+        </button>
+        <button type="button" class="btn btn-soundverse-white" style="padding: 0.45rem 1.25rem; font-size: 0.85rem;"
+          onclick="scrollToAuth('signup')">
+          Start free
+        </button>
+      </div>
+
+      <div id="workspaceContainer" style="display:none; align-items:center; gap:0.4rem;">
+        <label style="font-size:0.75rem; color:var(--text-muted); margin:0;">Workspace:</label>
+        <select id="workspaceSelector" onchange="switchWorkspace(this.value)"
+          style="margin:0; padding:0.35rem 0.65rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); font-size:0.8rem; border-radius:9999px; color:#fff; cursor:pointer; max-width:210px; text-overflow:ellipsis;">
+        </select>
+      </div>
+      <span id="accountEmail" style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500; display: none;">Not
+        logged in</span>
+      <button class="btn btn-secondary" id="logoutBtn"
+        style="display: none; padding: 0.35rem 0.85rem; font-size: 0.8rem;" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION FROM SOUNDVERSE.AI -->
+  <section id="heroSection" class="hero-banner">
+    <h1 class="hero-h1">From Musical Idea to Audience.</h1>
+    <div class="hero-agentic">Your Agentic Studio</div>
+    <p class="hero-sub">
+      Generate full music tracks seamlessly with the Soundverse Enterprise API. Real-time inference, multi-tenant rights
+      enforcement, and automated webhooks.
+    </p>
+
+    <!-- TRUST BADGES PILLS ROW -->
+    <div class="pills-row">
+      <span class="trust-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;">
+          <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+          <polyline points="17 2 12 7 7 2"></polyline>
+        </svg>
+        As seen on <strong>Shark Tank</strong>
+      </span>
+      <span class="trust-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;">
+          <circle cx="12" cy="8" r="7"></circle>
+          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+        </svg>
+        <strong>#1 AI Song in India</strong>
+      </span>
+      <span class="trust-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color:#60a5fa;">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+        </svg>
+        <strong>Google for Startups</strong> Accelerator
+      </span>
+      <span class="trust-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color:#34d399;">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        Live on <strong>Spotify & Meta</strong> ecosystem
+      </span>
+    </div>
+  </section>
+
+  <main>
+    <!-- MODAL POPUP FOR KEY CREATION -->
+    <div id="keyModalOverlay"
+      style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); z-index:100; justify-content:center; align-items:center;">
+      <div class="card"
+        style="width:100%; max-width:480px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(14, 12, 20, 0.8); backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px); border: 1px solid rgba(255, 255, 255, 0.16); border-top: 1px solid rgba(255, 255, 255, 0.32); border-left: 1px solid rgba(255, 255, 255, 0.24); border-radius: 26px; box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9), 0 0 50px -10px rgba(124, 92, 255, 0.25); padding: 2.25rem; animation: popIn 0.2s ease-out;">
+        <h2 style="margin-bottom:0.5rem; font-family:'Bricolage Grotesque', sans-serif; font-size:1.35rem;">Generate API
+          Key</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.45;">API keys
+          authenticate your server
+          requests against Soundverse models.</p>
+
+        <label>Key Name (Optional)</label>
+        <input type="text" id="modalKeyName" placeholder="e.g. Production Backend, Test Client">
+
+        <label>Environment Mode</label>
+        <select id="modalKeyMode">
+          <option value="live">Live (Calls models, consumes plan allowance)</option>
+          <option value="test">Test (Free mock models, 0 credits billed)</option>
+        </select>
+
+        <div style="margin-top:0.75rem; margin-bottom:1.5rem;">
+          <label>Scopes</label>
+          <div
+            style="font-size:0.85rem; color:#d1d5db; display:flex; flex-direction:column; gap:0.55rem; margin-top:0.35rem;">
+            <label style="cursor:pointer; display:flex; align-items:center; gap:0.5rem;"><input type="checkbox"
+                id="scopeWrite" checked style="width:auto; margin:0;"> <strong
+                style="color:#fff;">generations:write</strong> — Create and cancel jobs</label>
+            <label style="cursor:pointer; display:flex; align-items:center; gap:0.5rem;"><input type="checkbox"
+                id="scopeRead" checked style="width:auto; margin:0;"> <strong
+                style="color:#fff;">generations:read</strong> — Read job status and usage</label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+          <button class="btn btn-secondary" onclick="closeKeyModal()">Cancel</button>
+          <button class="btn btn-cta" onclick="submitCreateKey()">Create Key</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS POPUP / SECRET DIALOG -->
+    <div id="secretModalOverlay"
+      style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); z-index:110; justify-content:center; align-items:center;">
+      <div class="card"
+        style="width:100%; max-width:540px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(14, 12, 20, 0.75); backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px); border: 1px solid rgba(245, 158, 11, 0.35); border-top: 1px solid rgba(255, 255, 255, 0.3); border-radius: 26px; box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9), 0 0 45px -5px rgba(245, 158, 11, 0.25); padding: 2.25rem;">
+        <h2
+          style="color:var(--warning); display:flex; align-items:center; gap:0.6rem; font-family:'Bricolage Grotesque', sans-serif; font-size:1.35rem; margin-bottom:0.75rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Save Your Secret API Key
+        </h2>
+        <p style="font-size:0.88rem; color:#fde68a; margin:0 0 1.25rem 0; line-height:1.5;">
+          <strong>Important:</strong> This secret will <u>only be displayed once</u>. We store only an irreversible
+          SHA-256 hash. If lost, you must rotate or generate a new key.
+        </p>
+
+        <div class="secret-box" id="modalSecretDisplay"
+          style="margin:0 0 1.5rem 0; padding:1.15rem; font-size:0.95rem; user-select:all; border-radius:14px; background:rgba(0, 0, 0, 0.55); border:1px dashed rgba(245, 158, 11, 0.6); box-shadow:inset 0 2px 8px rgba(0,0,0,0.6);">
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+          <button class="btn btn-cta" id="copyKeyBtn" onclick="copySecretToClipboard()" style="flex:1;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px;">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy to Clipboard</span>
+          </button>
+          <button class="btn btn-secondary" onclick="closeSecretModal()" style="min-width:110px;">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE AUTH POPUP / DIALOG -->
+    <div id="googleAuthModalOverlay"
+      style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); z-index:115; justify-content:center; align-items:center;">
+      <div class="card"
+        style="width:100%; max-width:460px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(14, 12, 20, 0.8); backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px); border: 1px solid rgba(66, 133, 244, 0.35); border-top: 1px solid rgba(255, 255, 255, 0.32); border-left: 1px solid rgba(255, 255, 255, 0.24); border-radius: 26px; box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9), 0 0 50px -10px rgba(66, 133, 244, 0.25); padding: 2.25rem;">
+        <h2
+          style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem; font-family:'Bricolage Grotesque', sans-serif; font-size:1.35rem;">
+          <svg width="22" height="22" viewBox="0 0 18 18">
+            <path fill="#4285F4"
+              d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z" />
+            <path fill="#34A853"
+              d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" />
+            <path fill="#FBBC05"
+              d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" />
+            <path fill="#EA4335"
+              d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
+          </svg>
+          Sign in with Google
+        </h2>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.45;">
+          Sign in securely using your Google account. Connects your developer identity directly.
+        </p>
+
+        <label>Google Account Email</label>
+        <input type="email" id="googleDevEmail" placeholder="developer@gmail.com" >
+
+        <label>Display Name (optional)</label>
+        <input type="text" id="googleDevName" placeholder="Developer Name" >
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
+          <button class="btn btn-secondary" onclick="closeGoogleModal()">Cancel</button>
+          <button class="btn btn-cta" onclick="submitGoogleDevAuth()">Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastNotification"
+      style="display:none; position:fixed; bottom:24px; right:24px; background:#1e293b; border:1px solid #334155; padding:1rem 1.25rem; border-radius:10px; box-shadow:0 10px 15px -3px rgba(0,0,0,0.5); z-index:200; max-width:380px;">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span id="toastIcon" style="font-size:1.25rem;">⚡</span>
+        <div>
+          <div id="toastTitle" style="font-weight:600; font-size:0.9rem; color:#fff;"></div>
+          <div id="toastMsg" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      @keyframes popIn {
+        from {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+    <div id="authSection" class="card"
+      style="max-width: 460px; margin: 1.5rem auto 3rem auto; background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(12, 10, 18, 0.65); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 1px solid rgba(255, 255, 255, 0.28); border-left: 1px solid rgba(255, 255, 255, 0.2); border-radius: 26px; box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25); padding: 2.25rem;">
+      <h2 id="authTitle"
+        style="margin-bottom: 1.25rem; font-size: 1.25rem; text-align: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif;">
+        Developer Sign Up / Login</h2>
+
+      <!-- GOOGLE ONE-TAP / GSI OFFICIAL BUTTON CONTAINER -->
+      <div id="g_id_signin_container" style="display: none; justify-content: center; margin-bottom: 0.75rem;"></div>
+
+      <!-- GOOGLE SIGN IN BUTTON (SOUNDVERSE WHITE PILL STYLE) -->
+      <button id="customGoogleBtn" type="button" onclick="handleGoogleAuth()"
+        style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; color: #0b0f19; border: none; border-radius: 9999px; padding: 0.75rem 1rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);">
+        <svg width="18" height="18" viewBox="0 0 18 18">
+          <path fill="#4285F4"
+            d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z" />
+          <path fill="#34A853"
+            d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" />
+          <path fill="#FBBC05"
+            d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" />
+          <path fill="#EA4335"
+            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <!-- OR DIVIDER -->
+      <div
+        style="display: flex; align-items: center; margin: 1.4rem 0; color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;">
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);"></div>
+        <span style="padding: 0 0.85rem;">or continue with email</span>
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);"></div>
+      </div>
+
+      <label>Email Address</label>
+      <input type="email" id="authEmail" placeholder="developer@company.com"
+        style="border-radius: 9999px; padding: 0.75rem 1.1rem;">
+      <label>Password</label>
+      <input type="password" id="authPassword" placeholder="••••••••••••"
+        style="border-radius: 9999px; padding: 0.75rem 1.1rem;">
+
+      <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem;">
+        <button class="btn btn-cta" style="flex: 1; padding: 0.75rem 1rem;" onclick="handleSignup()">Sign Up</button>
+        <button class="btn btn-secondary" style="flex: 1; padding: 0.75rem 1rem;" onclick="handleLogin()">Log
+          In</button>
+      </div>
+
+      <div id="authAlert" style="margin-top: 1rem; font-size: 0.85rem; display: none;"></div>
+    </div>
+
+    <!-- MAIN DASHBOARD (HIDDEN UNTIL LOGIN) -->
+    <div id="dashboardSection" style="display: none;">
+      <!-- TOP METRICS ROW -->
+      <div class="grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h2>Account & Plan <span class="badge" id="planBadge">Starter</span></h2>
+          <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Owner: <strong id="dashEmail" style="color: #fff;">-</strong>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem;">
+            <select id="planSelector" style="margin-bottom: 0;">
+              <option value="sandbox">Sandbox (0 credits, test keys)</option>
+              <option value="starter" selected>Starter (200 credits, 3 parallel)</option>
+              <option value="growth">Growth (2000 credits, 10 parallel)</option>
+            </select>
+            <button id="planUpdateBtn" class="btn btn-secondary" onclick="changePlan()">Update Plan</button>
+          </div>
+          <div id="planRoleNotice"
+            style="display:none; font-size:0.75rem; color:#f87171; margin-top:0.4rem; align-items:center; gap:0.35rem;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Only account owners can change billing plans.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Monthly Usage & Allowance</h2>
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+            <span>Credits Used: <strong id="creditsUsed">0</strong></span>
+            <span>Total Allowance: <strong id="creditsTotal">200</strong></span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div
+            style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; display:flex; justify-content:space-between;">
+            <span>Remaining: <strong id="creditsRemaining" style="color: var(--success);">200</strong> credits</span>
+            <span id="beyondAllowanceBadge" class="badge" style="background:#374151;">Hard Stop</span>
+          </div>
+
+          <!-- USAGE BREAKDOWN TABS -->
+          <div style="margin-top: 1.25rem; border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.8rem; font-weight:600; color:#fff;">Usage Breakdown</span>
+              <div style="display:flex; gap:0.25rem;">
+                <button class="btn btn-secondary" id="tabKeyBtn" style="padding:0.15rem 0.5rem; font-size:0.75rem;"
+                  onclick="switchUsageTab('key')">Per Key</button>
+                <button class="btn btn-secondary" id="tabDayBtn" style="padding:0.15rem 0.5rem; font-size:0.75rem;"
+                  onclick="switchUsageTab('day')">Per Day</button>
+              </div>
+            </div>
+
+            <!-- Per Key Table -->
+            <div id="usageByKeyView" style="max-height:110px; overflow-y:auto;">
+              <table style="font-size:0.75rem;">
+                <thead>
+                  <tr>
+                    <th>Key Prefix</th>
+                    <th>Mode</th>
+                    <th style="text-align:right;">Credits</th>
+                  </tr>
+                </thead>
+                <tbody id="usageByKeyTbody">
+                  <tr>
+                    <td colspan="3" style="color:var(--text-muted);">No key usage yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Per Day Table -->
+            <div id="usageByDayView" style="display:none; max-height:110px; overflow-y:auto;">
+              <table style="font-size:0.75rem;">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th style="text-align:right;">Credits Used</th>
+                  </tr>
+                </thead>
+                <tbody id="usageByDayTbody">
+                  <tr>
+                    <td colspan="2" style="color:var(--text-muted);">No daily usage yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE ROW: API KEYS & GENERATION TESTER -->
+      <div class="grid" style="margin-bottom: 1.5rem;">
+        <!-- API KEYS -->
+        <div class="card">
+          <h2>
+            API Keys
+            <button id="newKeyBtn" class="btn" onclick="openCreateKeyModal()">+ New Key</button>
+          </h2>
+
+          <div id="newSecretBanner" style="display: none;" class="secret-box">
+            <strong>⚠️ Copy your key now. You won't be able to see it again!</strong><br>
+            <div id="secretText" style="margin-top: 0.5rem; font-weight: bold; font-size: 1rem;"></div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Key Prefix</th>
+                  <th>Mode</th>
+                  <th>Scopes</th>
+                  <th>Created</th>
+                  <th>Last Used</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="keysTableBody">
+                <tr>
+                  <td colspan="7" style="color: var(--text-muted);">No keys found.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GENERATION API TESTER -->
+        <div class="card">
+          <h2>Generate AI Music (Live / Test)</h2>
+          <label>Select API Key for Request</label>
+          <select id="activeKeySelect"></select>
+
+          <label>Music Prompt</label>
+          <input type="text" id="genPrompt"
+            placeholder="e.g. Uplifting acoustic pop with warm guitars for a travel vlog">
+
+          <div style="display: flex; gap: 1rem;">
+            <div style="flex: 1;">
+              <label>Duration (seconds)</label>
+              <input type="number" id="genDuration" value="30">
+            </div>
+            <div style="flex: 1;">
+              <label>License</label>
+              <select id="genLicense">
+                <option value="royalty_free">Royalty Free (1 credit)</option>
+                <option value="sync">Sync License (6 credits)</option>
+                <option value="full_ownership">Full Ownership (14 credits)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="generateMusicBtn" class="btn btn-cta" style="width: 100%; margin-top: 0.25rem;"
+            onclick="submitGeneration()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px;">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Trigger Generation (POST /v1/generations)</span>
+          </button>
+
+          <div id="genStatusAlert" style="margin-top: 1rem; font-size: 0.85rem; display: none;"></div>
+        </div>
+      </div>
+
+      <!-- ROW 3: RECENT GENERATIONS (FULL WIDTH FOR AMPLE TABLE & AUDIO PLAYER ROOM) -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2>
+          <span>Recent Generations (Real-time Polling)</span>
+          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Auto-refreshes every 2s</span>
+        </h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:140px;">Job ID</th>
+                <th style="min-width:110px;">Status</th>
+                <th style="min-width:110px;">License</th>
+                <th style="min-width:80px;">Credits</th>
+                <th style="min-width:260px;">Audio Player</th>
+                <th style="min-width:100px;">Created</th>
+              </tr>
+            </thead>
+            <tbody id="gensTableBody">
+              <tr>
+                <td colspan="6" style="color: var(--text-muted); text-align:center; padding:1.5rem;">No generation jobs
+                  yet. Trigger one above!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROW 4: SECURITY AUDIT LOG & TEAM MEMBERS (CLEAN 2-COLUMN GRID) -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>Security Audit Log</h2>
+          <div class="table-container" style="max-height:260px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Resource</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody">
+                <tr>
+                  <td colspan="3" style="color: var(--text-muted);">No audit entries yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TEAM MEMBERS CARD -->
+        <div class="card">
+          <h2>
+            <span>Team Members</span>
+            <button id="addMemberBtn" class="btn" style="padding:0.3rem 0.6rem; font-size:0.75rem;"
+              onclick="openAddMemberModal()">+ Add Member</button>
+          </h2>
+          <div id="teamRoleNotice"
+            style="display:none; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem; align-items:center; gap:0.35rem;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Only account owners can invite new team members.</span>
+          </div>
+          <div class="table-container" style="max-height:260px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="teamTableBody">
+                <tr>
+                  <td colspan="3" style="color: var(--text-muted);">Loading team...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW: DEVELOPER DOCUMENTATION & QUICKSTART CARD -->
+      <div class="card"
+        style="margin-top: 1.5rem; border: 1px solid rgba(124, 92, 255, 0.3); background: linear-gradient(180deg, #101017 0%, #0a0a0f 100%);">
+        <h2>
+          <span>📚 Developer API Resources & Quickstart</span>
+          <div style="display:flex; gap:0.5rem;">
+            <a href="/openapi.yaml" download="openapi.yaml" class="btn btn-secondary"
+              style="font-size:0.75rem; padding:0.35rem 0.7rem;">Download openapi.yaml</a>
+            <a href="/docs" target="_blank" class="btn" style="font-size:0.75rem; padding:0.35rem 0.7rem;">Open
+              Interactive API Docs ↗</a>
+          </div>
+        </h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">
+          Get your first AI-generated track in under five minutes. Use your generated API key (Live or Test) in the
+          <code>Authorization: Bearer &lt;key&gt;</code> header.
+        </p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1rem;">
+          <div style="background:#07060c; padding:1rem; border-radius:10px; border:1px solid #1f1f26;">
+            <div style="color:#c4b5fd; font-size:0.82rem; font-weight:700; margin-bottom:0.4rem;">1. Generate Music
+              Track (cURL)</div>
+            <pre
+              style="color:#e4e4e7; font-family:'JetBrains Mono',monospace; font-size:0.75rem; overflow-x:auto; margin:0; line-height:1.45;"><code>curl -X POST http://localhost:5000/v1/generations \
+  -H "Authorization: Bearer sk_test_..." \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: job-$(date +%s)" \
+  -d '{
+    "prompt": "Lo-fi chill beats with mellow piano",
+    "duration_sec": 30,
+    "license": "royalty_free"
+  }'</code></pre>
+          </div>
+          <div style="background:#07060c; padding:1rem; border-radius:10px; border:1px solid #1f1f26;">
+            <div style="color:#fed7aa; font-size:0.82rem; font-weight:700; margin-bottom:0.4rem;">2. Poll Status & Fetch
+              Audio URL</div>
+            <pre
+              style="color:#e4e4e7; font-family:'JetBrains Mono',monospace; font-size:0.75rem; overflow-x:auto; margin:0; line-height:1.45;"><code>curl http://localhost:5000/v1/generations/gen_xyz123 \
+  -H "Authorization: Bearer sk_test_..."
+
+# Response when succeeded:
+# {
+#   "status": "succeeded",
+#   "output": {
+#     "audio_url": "http://localhost:5000/v1/audio/...",
+#     "duration_sec": 30
+#   }
+# }</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SOUNDVERSE BRANDED MODERN FOOTER -->
+  <footer
+    style="margin-top:auto; background:rgba(8, 7, 13, 0.7); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid rgba(255, 255, 255, 0.08); padding:3rem 2rem 2rem 2rem; color:var(--text-muted);">
+    <div
+      style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2.5rem; margin-bottom:2.5rem;">
+      <!-- BRAND & SUMMARY -->
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+          <span class="logo-sunburst" style="width:18px; height:18px;"></span>
+          <span
+            style="font-family:'Bricolage Grotesque', sans-serif; font-size:1.15rem; font-weight:800; color:#fff; letter-spacing:-0.02em;">soundverse</span>
+        </div>
+        <p style="font-size:0.82rem; line-height:1.6; color:#94a3b8; max-width:280px;">
+          The agent-native music studio. Enterprise REST API for high-fidelity music generation, audio stems, and rights
+          licensing.
+        </p>
+      </div>
+
+      <!-- PLATFORM & APIS -->
+      <div>
+        <div
+          style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#fff; margin-bottom:0.85rem;">
+          Developer API</div>
+        <ul
+          style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.82rem;">
+          <li><a href="/docs" target="_blank" style="color:#94a3b8; text-decoration:none; transition:color 0.2s;"
+              onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">OpenAPI 3.1 Spec
+              (Swagger)</a></li>
+          <li><a href="/quickstart" target="_blank" style="color:#94a3b8; text-decoration:none; transition:color 0.2s;"
+              onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">5-Minute Quickstart
+              Guide</a></li>
+          <li><a href="/openapi.yaml" download="openapi.yaml"
+              style="color:#94a3b8; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#fff'"
+              onmouseout="this.style.color='#94a3b8'">Download openapi.yaml</a></li>
+          <li><a href="/health" target="_blank" style="color:#94a3b8; text-decoration:none; transition:color 0.2s;"
+              onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Platform Health Status</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ENTERPRISE FEATURES -->
+      <div>
+        <div
+          style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#fff; margin-bottom:0.85rem;">
+          Capabilities</div>
+        <ul
+          style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.82rem;">
+          <li><span style="color:#94a3b8;">Text-to-Music (MiniMax & Lyria)</span></li>
+          <li><span style="color:#94a3b8;">Royalty-Free & Sync Licensing</span></li>
+          <li><span style="color:#94a3b8;">HMAC Webhook Subscriptions</span></li>
+          <li><span style="color:#94a3b8;">Multi-tenant Role Workspaces</span></li>
+        </ul>
+      </div>
+
+      <!-- RECOGNITION -->
+      <div>
+        <div
+          style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#fff; margin-bottom:0.85rem;">
+          Backed By & Seen On</div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.8rem; color:#94a3b8;">
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+            <span>Featured on <strong>Shark Tank</strong></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            <span><strong>#1 AI Music App in India</strong></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color:#60a5fa;">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            <span><strong>Google for Startups</strong> Accelerator</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa;">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path
+                d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+              </path>
+            </svg>
+            <span>Ex-Spotify & Meta Executives</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM COPYRIGHT ROW -->
+    <div
+      style="max-width:1240px; margin:0 auto; padding-top:1.5rem; border-top:1px solid rgba(255, 255, 255, 0.06); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; font-size:0.78rem;">
+      <div style="color:#64748b;">
+        © 2026 Soundverse AI Inc. All rights reserved. Built for Enterprise Music Generation.
+      </div>
+      <div style="display:flex; gap:1.25rem;">
+        <a href="https://www.soundverse.ai/" target="_blank" style="color:#94a3b8; text-decoration:none;"
+          onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">soundverse.ai ↗</a>
+        <a href="https://github.com/VivekDubey126/sound_verse_assignment" target="_blank"
+          style="color:#94a3b8; text-decoration:none;" onmouseover="this.style.color='#fff'"
+          onmouseout="this.style.color='#94a3b8'">GitHub Repository ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADD TEAM MEMBER MODAL -->
+  <div id="teamModalOverlay"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); z-index:100; justify-content:center; align-items:center;">
+    <div class="card"
+      style="width:100%; max-width:460px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(14, 12, 20, 0.8); backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px); border: 1px solid rgba(255, 255, 255, 0.16); border-top: 1px solid rgba(255, 255, 255, 0.32); border-left: 1px solid rgba(255, 255, 255, 0.24); border-radius: 26px; box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9), 0 0 50px -10px rgba(124, 92, 255, 0.25); padding: 2.25rem;">
+      <h2 style="font-family:'Bricolage Grotesque', sans-serif; font-size:1.35rem; margin-bottom:0.75rem;">Add Team
+        Member</h2>
+      <label>Email Address</label>
+      <input type="email" id="teamMemberEmail" placeholder="colleague@company.com">
+
+      <label>Role</label>
+      <select id="teamMemberRole">
+        <option value="developer">Developer (Can create keys & trigger jobs)</option>
+        <option value="viewer">Viewer (Read-only access to usage & status)</option>
+        <option value="owner">Owner (Full administrative permissions)</option>
+      </select>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+        <button class="btn btn-secondary" onclick="closeAddMemberModal()">Cancel</button>
+        <button class="btn btn-cta" onclick="submitAddMember()">Add Member</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    function renderSoundverseMark() {
+      const stops = [
+        [0,   [255,122,45]],  // #ff7a2d orange
+        [90,  [236,72,153]],  // #ec4899 pink
+        [160, [124,92,255]],  // #7c5cff purple
+        [215, [217,70,239]],  // #d946ef magenta
+        [280, [236,72,153]],  // #ec4899 pink
+        [330, [255,122,45]],  // #ff7a2d orange
+        [360, [255,122,45]]
+      ];
+      const colorAt = (deg) => {
+        for (let i = 0; i < stops.length - 1; i++) {
+          const [a, ca] = stops[i], [b, cb] = stops[i + 1];
+          if (deg >= a && deg <= b) {
+            const t = (deg - a) / (b - a);
+            return `rgb(${ca.map((v, k) => Math.round(v + (cb[k] - v) * t)).join(',')})`;
+          }
+        }
+        return '#ff7a2d';
+      };
+      const rings = [
+        { r: 10,  n: 24, d: 1.5 },
+        { r: 6.8, n: 16, d: 1.05 },
+        { r: 3.9, n: 10, d: 0.65 }
+      ];
+      let dots = '';
+      rings.forEach(({ r, n, d }, ri) => {
+        for (let i = 0; i < n; i++) {
+          const deg = (i / n) * 360 + (ri % 2 ? 180 / n : 0);
+          const rad = (deg - 90) * Math.PI / 180;
+          dots += `<circle cx="${(12 + r * Math.cos(rad)).toFixed(2)}" cy="${(12 + r * Math.sin(rad)).toFixed(2)}" r="${d}" fill="${colorAt(deg)}"/>`;
+        }
+      });
+      const svg = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${dots}</svg>`;
+      document.querySelectorAll('.logo-sunburst').forEach(el => el.innerHTML = svg);
+    }
+    renderSoundverseMark();
+
+    let token = localStorage.getItem('soundverse_token') || '';
+    let currentAccount = null;
+    let availableKeys = [];
+    let savedSecretMap = JSON.parse(localStorage.getItem('saved_secrets') || '{}');
+
+    async function req(url, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const activeWorkspace = localStorage.getItem('soundverse_account_id');
+      if (activeWorkspace) headers['X-Account-Id'] = activeWorkspace;
+      const res = await fetch(url, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error?.message || data.message || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    function switchWorkspace(accountId) {
+      localStorage.setItem('soundverse_account_id', accountId);
+      loadDashboard();
+    }
+
+    let googleClientId = '';
+    let gsiInitialized = false;
+
+    async function initGoogleAuth() {
+      try {
+        const conf = await req('/auth/config');
+        if (conf && conf.googleClientId) {
+          googleClientId = conf.googleClientId;
+          let attempts = 0;
+          const checkGsi = setInterval(() => {
+            attempts++;
+            if (window.google?.accounts?.id) {
+              setupGsi();
+              clearInterval(checkGsi);
+            } else if (attempts > 30) {
+              clearInterval(checkGsi);
+            }
+          }, 200);
+        }
+      } catch (e) {
+        console.warn('Could not fetch auth config:', e.message);
+      }
+    }
+
+    function setupGsi() {
+      if (!googleClientId || !window.google?.accounts?.id || gsiInitialized) return;
+      try {
+        google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: handleGoogleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+
+        const container = document.getElementById('g_id_signin_container');
+        if (container) {
+          container.style.display = 'flex';
+          const customBtn = document.getElementById('customGoogleBtn');
+          if (customBtn) customBtn.style.display = 'none';
+
+          google.accounts.id.renderButton(container, {
+            theme: 'outline',
+            size: 'large',
+            width: 380,
+            text: 'continue_with',
+            shape: 'rectangular',
+          });
+        }
+        gsiInitialized = true;
+      } catch (err) {
+        console.warn('Google GSI init error:', err);
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      const alert = document.getElementById('authAlert');
+      try {
+        console.log('[Google Auth] Credential received from Google. Authenticating with server...');
+        const res = await req('/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({ credential: response.credential }),
+        });
+        token = res.token;
+        localStorage.setItem('soundverse_token', token);
+        console.log('[Google Auth] Successfully received session token. Loading dashboard...');
+        await loadDashboard();
+      } catch (e) {
+        console.error('[Google Auth Error]:', e);
+        if (alert) {
+          alert.style.display = 'block';
+          alert.style.color = 'var(--danger)';
+          alert.innerText = e.message;
+        }
+      }
+    }
+
+    function handleGoogleAuth() {
+      const gBtn = document.querySelector('#g_id_signin_container [role="button"]') ||
+                   document.querySelector('#g_id_signin_container iframe');
+      if (gBtn) {
+        gBtn.click();
+        return;
+      }
+      if (googleClientId && window.google?.accounts?.id) {
+        google.accounts.id.prompt((notification) => {
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            console.log('Google GSI One Tap prompt skipped or not displayed, showing Google sign-in modal:', notification.getNotDisplayedReason?.());
+            document.getElementById('googleAuthModalOverlay').style.display = 'flex';
+          }
+        });
+      } else {
+        document.getElementById('googleAuthModalOverlay').style.display = 'flex';
+      }
+    }
+
+    function closeGoogleModal() {
+      document.getElementById('googleAuthModalOverlay').style.display = 'none';
+    }
+
+    async function submitGoogleDevAuth() {
+      const email = document.getElementById('googleDevEmail').value.trim();
+      const name = document.getElementById('googleDevName').value.trim();
+      const alert = document.getElementById('authAlert');
+      if (!email) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = 'Please enter a valid Google account email';
+        return;
+      }
+
+      closeGoogleModal();
+      try {
+        const res = await req('/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({
+            email,
+            name,
+            googleId: 'google_' + Math.random().toString(36).substring(2, 10),
+          }),
+        });
+        token = res.token;
+        localStorage.setItem('soundverse_token', token);
+        await loadDashboard();
+      } catch (e) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = e.message;
+      }
+    }
+
+    async function handleSignup() {
+      const email = document.getElementById('authEmail').value;
+      const password = document.getElementById('authPassword').value;
+      const alert = document.getElementById('authAlert');
+      try {
+        await req('/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) });
+        alert.style.display = 'block';
+        alert.style.color = 'var(--success)';
+        alert.innerHTML = `Account created! Logging in...`;
+        await handleLogin();
+      } catch (e) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = e.message;
+      }
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById('authEmail').value;
+      const password = document.getElementById('authPassword').value;
+      const alert = document.getElementById('authAlert');
+      try {
+        const res = await req('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+        token = res.token;
+        localStorage.setItem('soundverse_token', token);
+        await loadDashboard();
+      } catch (e) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = e.message;
+      }
+    }
+
+    function logout() {
+      token = '';
+      localStorage.removeItem('soundverse_token');
+      localStorage.removeItem('soundverse_account_id');
+      location.reload();
+    }
+
+    function scrollToAuth(mode) {
+      const authSection = document.getElementById('authSection');
+      if (authSection) {
+        authSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const title = document.getElementById('authTitle');
+        if (title) {
+          title.innerText = mode === 'signup' ? 'Create Your Developer Account' : 'Sign in to Soundverse Developer';
+        }
+        setTimeout(() => {
+          document.getElementById('authEmail')?.focus();
+        }, 300);
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        const me = await req('/dashboard/me');
+        currentAccount = me.account;
+
+        // Hide landing hero and auth card, reveal dashboard
+        const hero = document.getElementById('heroSection');
+        if (hero) hero.style.display = 'none';
+        document.getElementById('authSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'block';
+
+        // Scroll immediately to the top so dashboard opens from the very top
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+        const unauthActions = document.getElementById('unauthHeaderActions');
+        if (unauthActions) unauthActions.style.display = 'none';
+
+        const emailEl = document.getElementById('accountEmail');
+        if (emailEl) {
+          emailEl.style.display = 'inline';
+          emailEl.innerText = me.account.email;
+        }
+
+        // Workspace Switcher
+        const wsContainer = document.getElementById('workspaceContainer');
+        const wsSelector = document.getElementById('workspaceSelector');
+        if (me.memberships && me.memberships.length > 1) {
+          wsContainer.style.display = 'flex';
+          wsSelector.innerHTML = me.memberships.map(m => `
+            <option value="${m.accountId}" ${m.accountId === me.account.id ? 'selected' : ''} style="background:#161420; color:#f3f4f6;">
+              ${m.isOwner ? '👑 ' : '🏢 '} ${m.ownerEmail} (${m.role.toUpperCase()})
+            </option>
+          `).join('');
+        } else if (me.memberships && me.memberships.length === 1 && !me.isOwner) {
+          wsContainer.style.display = 'flex';
+          wsSelector.innerHTML = `<option value="${me.account.id}" selected style="background:#161420; color:#f3f4f6;">🏢 ${me.account.email} (${(me.role || 'viewer').toUpperCase()})</option>`;
+        } else {
+          wsContainer.style.display = 'none';
+        }
+
+        const isGoogle = me.account.auth_provider === 'google';
+        const role = me.role || 'owner';
+        const roleColor = role === 'owner' ? '#7c3aed' : (role === 'developer' ? '#2563eb' : '#059669');
+        const roleBadge = `<span class="badge" style="background:${roleColor}; color:#fff; margin-left:6px; font-size:0.75rem; text-transform:uppercase;">${role}</span>`;
+        const authBadge = isGoogle
+          ? '<span class="badge" style="background:#1e3a8a; color:#93c5fd; margin-left:6px; font-size:0.75rem;">Google Auth</span>'
+          : '<span class="badge" style="background:#374151; color:#9ca3af; margin-left:6px; font-size:0.75rem;">Email & Password</span>';
+
+        const displayUser = me.account.userEmail || me.account.email;
+        document.getElementById('accountEmail').innerHTML = `${displayUser} ${roleBadge}`;
+        document.getElementById('dashEmail').innerHTML = `<strong>${me.account.email}</strong> <span class="badge" style="background:#7c3aed; color:#fff; font-size:0.7rem; margin-left:4px;">ACCOUNT OWNER</span>`;
+        document.getElementById('planBadge').innerText = me.plan.display_name;
+        document.getElementById('planSelector').value = me.account.plan;
+
+        // Role-Based UI Permissions
+        const isOwner = role === 'owner';
+        const isViewer = role === 'viewer';
+        currentAccount.role = role;
+
+        // Plan updates: Owner only
+        const planSelector = document.getElementById('planSelector');
+        const planBtn = document.getElementById('planUpdateBtn');
+        const planNotice = document.getElementById('planRoleNotice');
+        if (planSelector) planSelector.disabled = !isOwner;
+        if (planBtn) {
+          planBtn.disabled = !isOwner;
+          planBtn.style.opacity = isOwner ? '1' : '0.4';
+          planBtn.style.cursor = isOwner ? 'pointer' : 'not-allowed';
+        }
+        if (planNotice) planNotice.style.display = isOwner ? 'none' : 'block';
+
+        // Member management: Owner only
+        const addMemberBtn = document.getElementById('addMemberBtn');
+        const teamNotice = document.getElementById('teamRoleNotice');
+        if (addMemberBtn) addMemberBtn.style.display = isOwner ? 'inline-block' : 'none';
+        if (teamNotice) teamNotice.style.display = isOwner ? 'none' : 'block';
+
+        // Key creation: Owner and Developer only (Viewer is read-only)
+        const newKeyBtn = document.getElementById('newKeyBtn');
+        if (newKeyBtn) {
+          newKeyBtn.disabled = isViewer;
+          newKeyBtn.style.opacity = isViewer ? '0.4' : '1';
+          newKeyBtn.style.cursor = isViewer ? 'not-allowed' : 'pointer';
+          newKeyBtn.innerText = isViewer ? '🔒 View Only' : '+ New Key';
+        }
+
+        // Music generation: Owner and Developer only
+        const genBtn = document.getElementById('generateMusicBtn');
+        if (genBtn) {
+          genBtn.disabled = isViewer;
+          genBtn.style.opacity = isViewer ? '0.4' : '1';
+          genBtn.style.cursor = isViewer ? 'not-allowed' : 'pointer';
+          genBtn.innerText = isViewer ? 'Generation Disabled for Viewers' : 'Trigger Generation (POST /v1/generations)';
+        }
+
+        try { await loadKeys(); } catch (err) { console.warn('Keys load error:', err); }
+        try { await loadUsage(); } catch (err) { console.warn('Usage load error:', err); }
+        try { await loadGenerations(); } catch (err) { console.warn('Generations load error:', err); }
+        try { await loadAudit(); } catch (err) { console.warn('Audit load error:', err); }
+        try { await loadTeam(); } catch (err) { console.warn('Team load error:', err); }
+      } catch (e) {
+        console.error('[Dashboard Load Critical Error]:', e);
+        token = '';
+        localStorage.removeItem('soundverse_token');
+        document.getElementById('authSection').style.display = 'block';
+        document.getElementById('dashboardSection').style.display = 'none';
+        const alert = document.getElementById('authAlert');
+        if (alert) {
+          alert.style.display = 'block';
+          alert.style.color = 'var(--danger)';
+          alert.innerText = 'Session error: ' + (e.message || 'Could not load workspace');
+        }
+      }
+    }
+
+    function switchUsageTab(tab) {
+      if (tab === 'key') {
+        document.getElementById('usageByKeyView').style.display = 'block';
+        document.getElementById('usageByDayView').style.display = 'none';
+        document.getElementById('tabKeyBtn').style.background = '#4b5563';
+        document.getElementById('tabDayBtn').style.background = '#374151';
+      } else {
+        document.getElementById('usageByKeyView').style.display = 'none';
+        document.getElementById('usageByDayView').style.display = 'block';
+        document.getElementById('tabKeyBtn').style.background = '#374151';
+        document.getElementById('tabDayBtn').style.background = '#4b5563';
+      }
+    }
+
+    async function loadUsage() {
+      const usage = await req('/dashboard/usage');
+      document.getElementById('creditsUsed').innerText = usage.allowance.used;
+      document.getElementById('creditsTotal').innerText = usage.allowance.total;
+      document.getElementById('creditsRemaining').innerText = usage.allowance.remaining;
+      const pct = usage.allowance.total > 0 ? (usage.allowance.used / usage.allowance.total) * 100 : 0;
+      document.getElementById('progressFill').style.width = `${Math.min(pct, 100)}%`;
+
+      const beyondEl = document.getElementById('beyondAllowanceBadge');
+      if (beyondEl) {
+        beyondEl.innerText = usage.beyond_allowance === 'hard_stop' ? 'Hard Stop Beyond' : (usage.beyond_allowance === 'overage' ? 'Overage Billed' : 'Sandbox Only');
+        beyondEl.style.background = usage.beyond_allowance === 'overage' ? '#065f46' : '#374151';
+      }
+
+      // Render Usage Per Key
+      const keyTbody = document.getElementById('usageByKeyTbody');
+      if (usage.by_key && usage.by_key.length > 0) {
+        keyTbody.innerHTML = usage.by_key.map(k => `
+          <tr>
+            <td class="mono">${k.prefix ? k.prefix + '...' : 'Unknown'}</td>
+            <td><span class="tag tag-${k.mode || 'live'}">${(k.mode || 'LIVE').toUpperCase()}</span></td>
+            <td style="text-align:right;"><strong>${k.credits}</strong></td>
+          </tr>
+        `).join('');
+      } else {
+        keyTbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);">No key usage in this period.</td></tr>';
+      }
+
+      // Render Usage Per Day
+      const dayTbody = document.getElementById('usageByDayTbody');
+      if (usage.by_day && usage.by_day.length > 0) {
+        dayTbody.innerHTML = usage.by_day.map(d => `
+          <tr>
+            <td class="mono">${d.date}</td>
+            <td style="text-align:right;"><strong>${d.credits}</strong></td>
+          </tr>
+        `).join('');
+      } else {
+        dayTbody.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">No daily usage in this period.</td></tr>';
+      }
+    }
+
+    // --- TEAM MANAGEMENT ---
+    async function loadTeam() {
+      try {
+        const res = await req('/dashboard/team');
+        const tbody = document.getElementById('teamTableBody');
+        if (!res.data || res.data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);">No team members found.</td></tr>';
+          return;
+        }
+
+        const isCurrentAccountOwner = currentAccount && currentAccount.role === 'owner';
+
+        tbody.innerHTML = res.data.map(m => {
+          let actionCell = '<span style="color:var(--text-muted); font-size:0.75rem;">—</span>';
+          if (m.role === 'owner') {
+            actionCell = '<span style="color:var(--text-muted); font-size:0.75rem;">Owner</span>';
+          } else if (isCurrentAccountOwner) {
+            actionCell = `
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <select onchange="updateRole('${m.id}', this.value)" style="width:auto; padding:0.25rem 0.6rem; font-size:0.75rem; margin:0; background:#121118; border:1px solid rgba(255,255,255,0.2); border-radius:8px; color:#f3f4f6; cursor:pointer;">
+                  <option value="developer" ${m.role === 'developer' ? 'selected' : ''} style="background:#181824; color:#f3f4f6;">Developer</option>
+                  <option value="viewer" ${m.role === 'viewer' ? 'selected' : ''} style="background:#181824; color:#f3f4f6;">Viewer</option>
+                </select>
+                <button class="btn btn-danger" style="padding:0.15rem 0.45rem; font-size:0.7rem;" onclick="removeMember('${m.id}')">Remove</button>
+              </div>
+            `;
+          }
+
+          return `
+          <tr>
+            <td style="font-size:0.85rem;">${m.email}</td>
+            <td>
+              <span class="tag" style="background:${m.role === 'owner' ? '#581c87' : (m.role === 'developer' ? '#1e3a8a' : '#14532d')}; color:#fff;">
+                ${m.role.toUpperCase()}
+              </span>
+            </td>
+            <td>
+              ${actionCell}
+            </td>
+          </tr>
+        `;
+        }).join('');
+      } catch (e) { }
+    }
+
+    function openAddMemberModal() {
+      document.getElementById('teamMemberEmail').value = '';
+      document.getElementById('teamModalOverlay').style.display = 'flex';
+    }
+
+    function closeAddMemberModal() {
+      document.getElementById('teamModalOverlay').style.display = 'none';
+    }
+
+    async function submitAddMember() {
+      const email = document.getElementById('teamMemberEmail').value;
+      const role = document.getElementById('teamMemberRole').value;
+      closeAddMemberModal();
+
+      try {
+        await req('/dashboard/team', {
+          method: 'POST',
+          body: JSON.stringify({ email, role })
+        });
+        await loadTeam();
+        await loadAudit();
+        showToast('Member Added', `Invited ${email} as ${role.toUpperCase()}`, '👥');
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function updateRole(memberId, newRole) {
+      try {
+        await req(`/dashboard/team/${memberId}/role`, {
+          method: 'PATCH',
+          body: JSON.stringify({ role: newRole })
+        });
+        await loadTeam();
+        await loadAudit();
+        showToast('Role Updated', `Member role changed to ${newRole.toUpperCase()}`, '🔄');
+      } catch (e) {
+        alert(e.message);
+        await loadTeam();
+      }
+    }
+
+    async function removeMember(memberId) {
+      if (!confirm("Are you sure you want to remove this team member?")) return;
+      try {
+        await req(`/dashboard/team/${memberId}`, { method: 'DELETE' });
+        await loadTeam();
+        await loadAudit();
+        showToast('Member Removed', 'Team member removed from account', '🗑️');
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function formatRelativeTime(dateStr) {
+      if (!dateStr) return '<span style="color:var(--text-muted)">Never</span>';
+      const d = new Date(dateStr);
+      const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (diffSec < 60) return '<span style="color:var(--success)">Just now</span>';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+      return d.toLocaleDateString();
+    }
+
+    async function loadKeys() {
+      const res = await req('/dashboard/keys');
+      availableKeys = res.data;
+      const tbody = document.getElementById('keysTableBody');
+      const select = document.getElementById('activeKeySelect');
+      select.innerHTML = '';
+
+      if (availableKeys.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="color: var(--text-muted);">No keys found. Click "+ New Key" to create one.</td></tr>';
+        select.innerHTML = '<option value="">No API keys available</option>';
+        return;
+      }
+
+      tbody.innerHTML = availableKeys.map(k => {
+        const scopesList = Array.isArray(k.scopes) ? k.scopes : [];
+        const scopesBadges = scopesList.map(s => {
+          const short = s.replace('generations:', '');
+          return `<span style="background:#1e293b;border:1px solid #334155;color:#93c5fd;font-size:0.7rem;padding:1px 5px;border-radius:4px;margin-right:2px;">${short}</span>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="mono"><strong>${k.key_prefix}...</strong></td>
+            <td><span class="tag tag-${k.mode}">${k.mode.toUpperCase()}</span></td>
+            <td>${scopesBadges || '<span style="color:var(--text-muted)">none</span>'}</td>
+            <td style="color:var(--text-muted); font-size:0.8rem;">${new Date(k.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+            <td style="font-size:0.8rem;">${formatRelativeTime(k.last_used_at)}</td>
+            <td>${k.is_revoked ? '<span class="tag tag-revoked">REVOKED</span>' : '<span style="color:var(--success);font-weight:600;">Active</span>'}</td>
+            <td>
+              ${!k.is_revoked ? `
+                <button class="btn btn-secondary" style="padding:0.2rem 0.5rem;font-size:0.75rem" onclick="rotateKey('${k.id}')">Rotate</button>
+                <button class="btn btn-danger" style="padding:0.2rem 0.5rem;font-size:0.75rem" onclick="revokeKey('${k.id}')">Revoke</button>
+              ` : '<span style="color:var(--text-muted);font-size:0.75rem;">Revoked</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Populate generation key selector with ACTIVE keys only
+      const activeKeys = availableKeys.filter(k => !k.is_revoked);
+      if (activeKeys.length === 0) {
+        select.innerHTML = '<option value="">No active keys (create or rotate one)</option>';
+      } else {
+        activeKeys.forEach(k => {
+          const secret = savedSecretMap[k.id];
+          const opt = document.createElement('option');
+          opt.value = secret || k.key_prefix;
+          opt.dataset.keyId = k.id;
+          opt.innerText = `${k.key_prefix}... (${k.mode.toUpperCase()})${secret ? ' [Ready to Generate]' : ' [Prefix only - Secret needed]'}`;
+          select.appendChild(opt);
+        });
+      }
+    }
+
+    function showToast(title, msg, icon = '⚡', duration = 4000) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').innerText = title;
+      document.getElementById('toastMsg').innerText = msg;
+      document.getElementById('toastIcon').innerText = icon;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, duration);
+    }
+
+    function openCreateKeyModal() {
+      document.getElementById('modalKeyName').value = '';
+      document.getElementById('keyModalOverlay').style.display = 'flex';
+    }
+
+    function closeKeyModal() {
+      document.getElementById('keyModalOverlay').style.display = 'none';
+    }
+
+    function closeSecretModal() {
+      document.getElementById('secretModalOverlay').style.display = 'none';
+    }
+
+    async function submitCreateKey() {
+      const name = document.getElementById('modalKeyName').value;
+      const mode = document.getElementById('modalKeyMode').value;
+      const scopes = [];
+      if (document.getElementById('scopeWrite').checked) scopes.push('generations:write');
+      if (document.getElementById('scopeRead').checked) scopes.push('generations:read');
+
+      closeKeyModal();
+
+      try {
+        const res = await req('/dashboard/keys', {
+          method: 'POST',
+          body: JSON.stringify({ name: name || `${mode} key`, mode, scopes })
+        });
+
+        // Show Secret Dialog Popup
+        document.getElementById('modalSecretDisplay').innerText = res.secret;
+        document.getElementById('secretModalOverlay').style.display = 'flex';
+        document.getElementById('copyKeyBtn').innerText = '📋 Copy to Clipboard';
+
+        // Auto-save secret for local testing
+        savedSecretMap[res.key.id] = res.secret;
+        localStorage.setItem('saved_secrets', JSON.stringify(savedSecretMap));
+
+        await loadKeys();
+        await loadAudit();
+        showToast('API Key Created', `${res.key.mode.toUpperCase()} key generated successfully.`, '🔑');
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function copySecretToClipboard() {
+      const secret = document.getElementById('modalSecretDisplay').innerText;
+      navigator.clipboard.writeText(secret);
+      const btn = document.getElementById('copyKeyBtn');
+      btn.innerText = '✅ Copied!';
+      setTimeout(() => { btn.innerText = '📋 Copy to Clipboard'; }, 2000);
+      showToast('Key Copied', 'Secret key copied to clipboard!', '📋');
+    }
+
+    async function revokeKey(id) {
+      if (!confirm("Are you sure? Revoking takes effect on the very next request.")) return;
+      await req(`/dashboard/keys/${id}/revoke`, { method: 'POST' });
+      await loadKeys();
+      await loadAudit();
+    }
+
+    async function rotateKey(id) {
+      if (!confirm("Rotate this API key? This will generate a new secret and safely retire the old key.")) return;
+      try {
+        const res = await req(`/dashboard/keys/${id}/rotate`, { method: 'POST' });
+
+        // Show the same sleek Secret Modal Dialog Popup
+        document.getElementById('modalSecretDisplay').innerText = res.secret;
+        document.getElementById('secretModalOverlay').style.display = 'flex';
+        document.getElementById('copyKeyBtn').innerText = '📋 Copy Rotated Key';
+
+        // Auto-save secret for local testing
+        savedSecretMap[res.key.id] = res.secret;
+        localStorage.setItem('saved_secrets', JSON.stringify(savedSecretMap));
+
+        await loadKeys();
+        await loadAudit();
+        showToast('Key Rotated', 'Old key retired, new key is active!', '🔄');
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function changePlan() {
+      const plan = document.getElementById('planSelector').value;
+      await req('/dashboard/plan', { method: 'POST', body: JSON.stringify({ plan }) });
+      await loadDashboard();
+    }
+
+    async function submitGeneration() {
+      const alert = document.getElementById('genStatusAlert');
+      alert.style.display = 'none';
+
+      const select = document.getElementById('activeKeySelect');
+      const secret = select.value;
+      if (!secret || !secret.startsWith('sk_')) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = "Please create a new API key first so you have its active secret!";
+        return;
+      }
+
+      const prompt = document.getElementById('genPrompt').value;
+      const duration_sec = parseInt(document.getElementById('genDuration').value, 10);
+      const license = document.getElementById('genLicense').value;
+
+      try {
+        const res = await fetch('/v1/generations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${secret}`,
+          },
+          body: JSON.stringify({ prompt, duration_sec, license, instrumental: true })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || 'Generation failed');
+        }
+
+        showToast('Generation Dispatched', `Job ${data.id} accepted (202). Polling status...`, '🎵');
+
+        await loadGenerations();
+        await loadUsage();
+      } catch (e) {
+        alert.style.display = 'block';
+        alert.style.color = 'var(--danger)';
+        alert.innerText = e.message;
+      }
+    }
+
+    let lastGensHash = '';
+
+    async function loadGenerations() {
+      const select = document.getElementById('activeKeySelect');
+      const secret = select?.value;
+      if (!secret || !secret.startsWith('sk_')) return;
+
+      try {
+        const res = await fetch('/v1/generations', {
+          headers: { 'Authorization': `Bearer ${secret}` }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const tbody = document.getElementById('gensTableBody');
+        if (!data.data || data.data.length === 0) {
+          if (tbody.innerHTML.indexOf('No generation jobs') === -1) {
+            tbody.innerHTML = '<tr><td colspan="6" style="color: var(--text-muted); text-align:center; padding:1.5rem;">No generation jobs yet. Trigger one above!</td></tr>';
+          }
+          lastGensHash = '';
+          return;
+        }
+
+        // Compute a fingerprint of the generation data (ids + statuses + URLs)
+        const currentHash = data.data.map(g => `${g.id}:${g.status}:${g.output?.audio_url || ''}`).join('|');
+        if (currentHash === lastGensHash) {
+          // Nothing changed! Do NOT wipe or touch the DOM, preserving the open 3-dots menu & audio state.
+          return;
+        }
+        lastGensHash = currentHash;
+
+        // If audio is actively playing or an element inside tbody has user focus, defer refresh
+        const isAudioPlaying = Array.from(tbody.querySelectorAll('audio')).some(a => !a.paused);
+        const hasFocus = tbody.contains(document.activeElement);
+        if (isAudioPlaying || hasFocus) {
+          return;
+        }
+
+        tbody.innerHTML = data.data.map(g => `
+          <tr data-gen-id="${g.id}">
+            <td class="mono"><strong>${g.id}</strong></td>
+            <td><span class="tag status-${g.status}">${g.status.toUpperCase()}</span></td>
+            <td><span style="font-size:0.8rem; color:#d1d5db;">${g.license}</span></td>
+            <td><strong>${g.credits_charged}</strong></td>
+            <td>
+              ${g.output?.audio_url ? `
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                  <audio controls preload="metadata" style="height:32px; width:220px; outline:none;" id="audio_${g.id}">
+                    <source src="${g.output.audio_url}" type="audio/mpeg">
+                  </audio>
+                  <a href="${g.output.audio_url}" download="${g.id}.mp3" class="btn btn-secondary" style="padding:0.25rem 0.55rem; font-size:0.75rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Direct Download MP3">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>MP3</span>
+                  </a>
+                </div>
+              ` : (g.status === 'failed' ? '<span style="color:var(--danger); font-size:0.8rem;">Generation failed</span>' : '<span style="color:var(--warning); font-size:0.8rem;">Rendering audio...</span>')}
+            </td>
+            <td style="color:var(--text-muted); font-size:0.75rem;">${new Date(g.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</td>
+          </tr>
+        `).join('');
+      } catch (e) { }
+    }
+
+    async function loadAudit() {
+      const res = await req('/dashboard/audit');
+      const tbody = document.getElementById('auditTableBody');
+      if (!res.data || res.data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color: var(--text-muted);">No audit entries yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = res.data.slice(0, 8).map(a => `
+        <tr>
+          <td><strong style="color:var(--accent)">${a.action}</strong></td>
+          <td class="mono">${a.resource_type}</td>
+          <td style="color:var(--text-muted);font-size:0.75rem">${new Date(a.created_at).toLocaleTimeString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Auto-refresh generations every 2 seconds
+    setInterval(() => {
+      if (token) {
+        loadGenerations();
+        loadUsage();
+      }
+    }, 2000);
+
+    // Initialize Google Auth & GSI
+    initGoogleAuth();
+    window.addEventListener('load', () => {
+      if (window.google?.accounts?.id && googleClientId) {
+        setupGsi();
+      }
+    });
+
+    if (token) loadDashboard();
+  </script>
+</body>
+
+</html>
